@@ -1,0 +1,915 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Prescribing the number of lattices with a common theta series},
+ pdfauthor={bigjokker},pdfsubject={Positive definite lattices and isospectral flat tori}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Prescribing a theta fibre\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Prescribing the number of lattices\\[3pt]
+with a common theta series\par}
+\vspace{8pt}
+{\large bigjokker\par}
+\vspace{3pt}
+{\small Version 1.0.0 \quad 26 December 2026}
+\end{center}
+
+\begin{abstract}
+For any positive integer $N$ with $\ell$ binary digits, we construct a
+theta series with exactly $N$ isometry classes of lattices in every
+dimension at least $3\ell$. The representatives are even integral and
+indecomposable. They share a sublattice of index two. The count includes
+all real competitors. In dimension $3\ell+1$ we can also arrange that each
+automorphism group is $\{\pm I\}$. The construction converts a count of
+spanning tuples in binary affine spaces into an exact count of lattices.
+It also gives families of size $2^{n-O(\sqrt n)}$ in dimension $n$.
+For each choice of binary rank, number of spaces and total
+codimension, we determine the largest power of two that must divide
+the size of the fibre in this construction. All proofs are on paper.
+\end{abstract}
+
+\section{The inverse question}
+
+A positive definite lattice $L$ determines the multiset of its squared
+lengths $Q(x)$, counting every vector $x\in L$. Equivalently it determines
+the function
+\[
+  \Theta_L(t)=\sum_{x\in L}\exp(-\pi t Q(x)),\qquad t>0.
+\]
+The multiset can be read back by successively isolating the smallest
+remaining exponent as $t\to\infty$. The \emph{fibre} of this function is
+the set of isometry classes of lattices with that function. We use
+linear isometries between lattices.
+The lattice point count through squared length $T$ grows on the order of
+$T^{n/2}$ in rank $n$, by comparison with Euclidean balls. Thus a full
+fibre has just one rank.
+
+\begin{thm}\label{th:main}
+Let $N\ge1$ and let $\ell=\lfloor\log_2 N\rfloor+1$.
+\begin{enumerate}
+\item For every $n\ge 3\ell$ some rank-$n$ fibre has size exactly $N$.
+\item At $n=3\ell+1$ such a fibre can be chosen with every automorphism
+group equal to $\{\pm I\}$.
+\end{enumerate}
+In both statements all members are indecomposable and even integral.
+They have simultaneous representatives containing one lattice $E$ with
+index two. Any two distinct representatives intersect in exactly $E$.
+\end{thm}
+
+Here even integral means that the inner products are integral and the
+squared lengths are even integers. Indecomposability excludes an
+orthogonal direct sum of two nonzero lattices. The exact count makes no
+assumption of integrality, common placement or indecomposability on a
+competing lattice.
+
+For instance, we obtain exact sizes $2,3,4,7,5,15$ in ranks
+$5,6,7,8,9,10$, respectively. An example in rank nine will illustrate
+how five classes can be distinguished and how a sixth is ruled out.
+Section~\ref{sec:large} asks a different question. It gives the exponential
+growth rate of the largest fibres with a common index-two sublattice,
+even when only the two scalar automorphisms are allowed.
+
+\paragraph{Flat tori and earlier work.}
+The Laplace spectrum on functions of $\R^n/L^*$ consists of the squared
+lengths of $L$ multiplied by $4\pi^2$. This follows by expanding in
+characters. An isometry of flat tori lifts to an affine Euclidean isometry
+carrying one translation lattice onto the other. Dualization preserves
+isometry classes and orthogonal splittings in both directions.
+Consequently Theorem~\ref{th:main} also prescribes the exact number of
+flat tori with one function spectrum. See \cite{NRR} for background.
+
+Conway and Sloane \cite{CS} used families with variable coordinate
+weights. M{\aa}rdby, Rowlett and Rydell \cite{MRR} gave three irreducible
+isospectral flat tori in dimension six. The examples of \cite{small}
+give lower bounds of four in dimension five and eight in dimension six.
+A lower bound on the maximum in a dimension leaves open how many
+competitors a particular example has. The rank-nine computation
+in \cite{many} determines a particular fibre of size $208$.
+Here the desired integer is the input. We first show how a finite
+length test rules out additional real competitors, then give a binary
+description of the whole fibre.
+
+\section{Recovering coordinate signs from lengths}\label{sec:sign}
+
+Fix $n\ge 3$. Let $\Gamma$ be the group of independent coordinate sign
+changes, and let $Q(x)=\sum_{i=1}^n w_i x_i^2$ with positive weights.
+We use the following separation condition on $w$.
+\begin{equation}\label{eq:sep}
+ c,d\in\Z_{\ge0}^n,\quad c_i\le160,\quad
+ \sum_i c_iw_i=\sum_i d_iw_i
+ \quad\Longrightarrow\quad c=d .
+\end{equation}
+Only the entries on the left need an a priori bound. A convenient
+explicit choice is
+\begin{equation}\label{eq:weights}
+ B=161,\qquad C=nB^n,\qquad w_i=C+B^{i-1}.
+\end{equation}
+Indeed, after division by $C$, the left side lies between $\sum c_i$
+and $\sum c_i+1$ with the upper endpoint excluded, since
+$\sum_i c_iB^{i-1}/C\le\sum_i c_i/(nB)\le160/161$.
+This forces $\sum d_i\le\sum c_i$, so the
+same estimate applies on the right and the integer parts agree.
+Subtracting them gives equal base-$B$ values. Normalizing the coefficients
+$d_i$ by a carry strictly decreases their sum. The $c_i$ are already
+digits, so equality of the sums rules out every carry. This proves
+\eqref{eq:sep}.
+
+\begin{lemma}[Finite recovery]\label{lem:finite}
+Assume \eqref{eq:sep} and
+$8\Z^n\subseteq L\subseteq\Z^n$. Put
+\[
+  H=\max\left\{256\max_i w_i,\quad16\sum_i w_i+128\max_i w_i\right\}.
+\]
+Every Euclidean lattice of rank $n$ whose multiset of squared lengths
+through $H$ agrees with that of $L$ can be placed between the same two
+coordinate lattices with the same counts on every $\Gamma$-orbit.
+Conversely these orbit counts imply equality of all lengths with
+multiplicities. The only isometries between such embedded lattices are
+the signs taking one to the other.
+\end{lemma}
+
+\begin{proof}
+Write $M$ for a competitor. Since $8e_i\in L$, choose $h_i\in M$ of
+squared length $64w_i$. For $i\ne j$ the squared lengths of
+$h_i\pm h_j$ are at most $256\max_a w_a\le H$. Pick $y,z\in L$ with these two squared lengths.
+The parallelogram identity and \eqref{eq:sep} give
+\[
+ (y_a^2+z_a^2)_{a=1}^n=128(e_i+e_j).
+\]
+The only way to express $128$ as two nonnegative squares is $64+64$.
+Thus the two norms are equal and the $h_i$ are orthogonal. Align them
+with $8e_i$. Both lattices now contain $8\Z^n$.
+
+Each coset of $8\Z^n$ in either lattice has a vector of least norm
+with coordinates in $[-4,4]$. Its coordinatewise absolute values are
+uniquely determined. Two cosets with the same such list are related by
+a sign and agree at every squared length. Match and cancel as
+many cosets with equal lists as possible. There are finitely many.
+A leftover coset on either side has minimum at most $16\sum_i w_i$.
+By equality through $H$, the first remaining squared norm must therefore
+occur on both sides. Choose vectors $x\in L$, $v\in M$ at that norm in
+the remaining cosets. Both are centred in the box. In particular
+$a_i=|x_i|\in\{0,1,2,3,4\}$.
+
+Fix $i$. The vectors $v\pm8e_i$ have squared norm at most
+$Q(v)+128w_i\le H$. Use the original length lists, before cancellation,
+to find $y,z\in L$ with these squared norms in that order. The sum gives
+\[
+ y_j^2+z_j^2=2a_j^2+128\,{\bf1}_{j=i}
+\]
+by \eqref{eq:sep}, since the right side is at most 160.
+For $j\ne i$ the only solution has $|y_j|=|z_j|=a_j$.
+The difference of the two squared lengths now gives
+$32v_i=y_i^2-z_i^2$. All possibilities are small enough to list.
+\[
+\begin{array}{cccc}
+\toprule
+ a_i & 2a_i^2+128 & \{|y_i|,|z_i|\}\ \text{(unordered)} & |v_i|\\
+\midrule
+0&128&(8,8)&0\\
+1&130&(7,9)\ \text{or}\ (3,11)&1\ \text{or}\ 7/2\\
+2&136&(6,10)&2\\
+3&146&(5,11)&3\\
+4&160&(4,12)&4\\
+\bottomrule
+\end{array}
+\]
+Thus $|v_i|\ge a_i$ for every $i$. Since $Q(v)=Q(x)$ and all weights
+are positive, equality holds throughout. The two cosets should have
+cancelled. This contradiction proves that all cosets match.
+
+Every matched coset lies in $\Z^n$ and contributes the same count to
+each sign orbit as its partner. The converse follows from constancy of
+$Q$ on sign orbits. Finally \eqref{eq:sep} makes $\pm8e_i$ the only
+integral vectors of squared length $64w_i$. This forces an isometry to
+be a coordinate sign.
+\end{proof}
+
+For \eqref{eq:weights} the cutoff divided by $C$ is less than
+$\max\{256,16n+128\}+1$. Thus the cutoff is linear in $n$ when measured
+in units of $C$, although $C=nB^n$ itself grows exponentially. We make
+no such claim for the number of vectors below the cutoff.
+
+\section{One fibre from a list of affine spaces}\label{sec:affine}
+
+Fix $V=\F^r$ with $r\ge1$. Take $g$ labelled affine subspaces
+\[
+ A_i=\alpha_i+U_i\subseteq V,\qquad d_i=\dim U_i,\qquad
+ U_1+\cdots+U_g=V .
+\]
+We allow repetitions and singletons. Write $b_{i1},\dots,b_{i d_i}$
+for a basis of $U_i$ and set $n=g+\sum_i d_i$. Consider the finite set
+\begin{equation}\label{eq:tuple}
+ \cc=\left\{(y_1,\ldots,y_g)\in\prod_i A_i \ \middle|\
+        \sum_i y_i=0,\quad \Span(y_1,\ldots,y_g)=V\right\}.
+\end{equation}
+The spaces are labelled. Even when they coincide we take no quotient by
+permutations. For example, if $r=1$ and all three spaces are the whole
+line, the tuples are $(1,1,0)$, $(1,0,1)$ and $(0,1,1)$. Each will
+specify a different class of a single rank-six fibre. The idea is to
+encode each entry in the differences within a block and use sign
+changes of whole blocks to test spanning.
+
+\newpage
+\noindent
+
+Give block $i$ coordinates $x_{i0},\ldots,x_{i d_i}$.
+Let $P\subseteq\Z^n$ require common parity within each block.
+For $x\in P$ put
+\[
+ p_i(x)=x_{i0}\bmod2,\qquad
+ u_{ij}(x)=\frac{x_{ij}-x_{i0}}2\bmod2,\qquad
+ \rho_i(x)=p_i(x)\alpha_i+\sum_j u_{ij}(x)b_{ij}.
+\]
+All three maps are additive on $P$. Define
+\begin{equation}\label{eq:K}
+ K=\left\{x\in P:\sum_i \rho_i(x)=0\right\},\qquad E=2K.
+\end{equation}
+Then $K$ contains $4\Z^n$. Every choice of block parities occurs in
+$K$, since the $b_{ij}$ together span $V$ and the half differences
+can be prescribed independently. For any $y_i\in A_i$ summing to zero
+write $y_i=\alpha_i+\sum_j t_{ij}b_{ij}$. An all-odd lift in $K$ is
+\[
+ a_{i0}(y)=1,\quad a_{ij}(y)=1+2t_{ij}\quad(1\le j\le d_i),
+ \qquad L_y=E+\Z a(y).
+\]
+In particular $[L_y:E]=2$. We will allow any all-odd lift of $y$ when
+comparing classes. The vector $a(y)$ records the affine coordinates
+$t_{ij}$ through its half differences. Conversely, on any all-odd
+$a\in K$ the entries $\rho_i(a)$ are points of $A_i$ with sum zero.
+
+\begin{thm}[Affine counting theorem]\label{th:count}
+Suppose that $U_1+\cdots+U_g=V$, as above, and that $\cc$ is nonempty.
+With the weights \eqref{eq:weights}, the
+lattices $L_y$ for $y\in\cc$ represent every class of one fibre, exactly
+once. They are indecomposable and even integral, and
+$|\Aut(L_y)|=2^{g-r}$. Distinct representatives intersect in $E$.
+The same classification and automorphism statement hold for any positive
+weights satisfying \eqref{eq:sep}.
+\end{thm}
+
+\begin{proof}
+A spanning tuple of sum zero needs $g\ge r+1$, and the directions
+span $V$, so $n\ge g+r\ge3$.
+
+\emph{Counting the odd vectors.}
+For an all-odd $a\in K$ set $y_i=\rho_i(a)$ and $L=E+\Z a$.
+Its even part is $E$, and its remaining vectors are all odd.
+Fix an arbitrary all-odd vector $z\in\Z^n$ and choose its coordinate
+signs. Denote the resulting vector by $z'$. For $z'$ to lie in $a+E$,
+first $w=(z'-a)/2$ must belong to $P$. The congruences are
+\begin{equation}\label{eq:rel}
+ z'_{ij}-z'_{i0}\equiv a_{ij}-a_{i0}\pmod4 .
+\end{equation}
+Since every entry of $z$ is odd, its two signs are distinct modulo four.
+For either sign at the first coordinate of a block, the congruences determine
+each remaining sign uniquely. The two choices differ by reversing the
+entire block. That reversal changes $w$ in block $i$ by the negative of block $i$ of $z'$.
+By \eqref{eq:rel}, $\rho_i(z')=\rho_i(a)=y_i$. The final requirement
+$\sum_i\rho_i(w)=0$ is therefore a linear system in the $g$ block
+reversals, with columns $y_i$.
+
+If these columns span, there are exactly $2^{g-r}$ hits for every $z$.
+There are no zero coordinates, so these are distinct vectors. If the
+columns fail to span, the system for $z=a$ is consistent but has more
+hits. Hence every spanning tuple gives the same orbit counts, and no
+nonspanning tuple gives them. In particular, for any positive weights,
+the common theta function for the spanning tuples is
+\[
+ \Theta_E(t)+2^{g-r-n}\prod_{\nu=1}^n
+       \left(\sum_{m\in 2\Z+1}\exp(-\pi t w_\nu m^2)\right).
+\]
+
+\newpage
+\noindent\emph{Recovering the even part.}
+Take any competitor. By Lemma~\ref{lem:finite} it is an embedded
+lattice $M$ with the same sign-orbit counts. It has even and odd
+vectors and no vector of mixed coordinate parity. Put
+$K'=\tfrac12(M\cap2\Z^n)$. This lattice contains $4\Z^n$ and has the same
+sign-orbit counts as $K$. On all-even vectors membership in either
+lattice is sign-invariant, since their residues modulo four do not
+change. The two lattices therefore have the same all-even vectors.
+
+For each $i$ choose a vector of $K$ odd exactly on block $i$. A signed
+copy is in $K'$. Signs on the other blocks change that copy by multiples
+of four only. We can thus align all these copies simultaneously, using
+one sign change on the ambient space. After alignment $K'$ contains
+$K$, since the chosen vectors generate $K$ modulo its all-even vectors.
+Equality follows by counting in each finite ball. If $a'$ is odd in $M$, then $2a'\in E$,
+so $a'\in K$. All odd vectors of $M$ belong to $a'+E$. The first part
+of the proof now shows that the tuple of $a'$ spans.
+
+\emph{Classes and symmetries.}
+A sign preserving $K$ must be constant on each block. To see this, test
+the vector just chosen which is odd only there. A sign differing from
+the first sign in some positions of this block changes $\sum_i\rho_i$
+by the sum of the corresponding $b_{ij}$. Every such nonempty sum is
+nonzero by independence within this block. Conversely every whole-block
+sign preserves all $\rho_i$.
+
+Any isometry between two of the aligned lattices is a sign by
+Lemma~\ref{lem:finite}, and it must preserve $E$ and thus $K$.
+The tuple of an odd vector is constant on its coset modulo $E$, since
+$2K$ maps to zero under each $\rho_i$. Hence distinct tuples are
+inequivalent and their odd cosets are disjoint. Two odd lifts of the
+same spanning tuple already satisfy \eqref{eq:rel} with the original
+signs, by independence of the block basis. The linear system above
+has exactly $2^{g-r}$ solutions in whole-block reversals. They are
+exactly the isometries between the two lattices. This also counts the
+automorphisms.
+
+\emph{Indecomposability and parity.}
+An orthogonal splitting would give the automorphism acting by $-1$
+on one nonzero summand and by $1$ on the other. It must be a coordinate
+sign. Projection onto its negative coordinates would preserve $L$,
+but the projection of $a$ has mixed parity. This proves
+indecomposability. For \eqref{eq:weights} the inner products are integral
+and $w_\nu\equiv n+1\pmod2$. Every vector is all even or all odd, so
+its squared length is even.
+\end{proof}
+
+\paragraph{Why independence within a block matters.}
+Suppose one tries to use directions $(1,1)$ in one block and $(1)$
+in a second, with both offsets zero in $\F$. The lifts
+$(1,3,1\mid 1,3)$ and $(1,1,3\mid 1,3)$ then give distinct odd cosets.
+Negating the second and third coordinates together preserves $K$ and
+takes the first coset to the second, as one checks in \eqref{eq:K}.
+Counting the two choices of coefficients separately would overcount.
+
+\paragraph{Changing the dimension or the metric.}
+Adjoining a singleton $\{0\}$ adds one coordinate, leaves \eqref{eq:tuple}
+unchanged and doubles the automorphism order. The added coordinate must
+still have the common parity of the others. This is why this operation
+preserves indecomposability. Condition \eqref{eq:sep} is open and dense
+in the positive orthant. Indeed on each compact box inside it only
+finitely many vectors $d$ in \eqref{eq:sep} can occur, so the excluded proper hyperplanes
+are locally finite.
+
+There are infinitely many such spectra up to scale. Normalize by the
+shortest nonzero squared length. Near the explicit weights so normalized,
+the values $64w_i$ lie in fixed disjoint intervals containing no lengths
+from other integral vectors besides $\pm8e_i$. Indeed \eqref{eq:sep}
+isolates these values at the starting point and only finitely many
+vectors have bounded norm in a small closed neighbourhood. The
+normalized spectrum thus determines all the normalized weights there.
+Rational variations give even integral examples upon clearing denominators
+and doubling.
+
+\newpage
+\section{Reading the binary digits}\label{sec:binary}
+
+We give two lists of affine spaces. In each, the last space is $V$
+itself. Once one makes the other choices, the zero-sum condition forces
+the last vector. It does not affect the span.
+
+Write $N=2^s M$ with $M$ odd, and let $k=\ell-s$ be the binary length of
+$M$. Write
+\[
+ M-1=\sum_{j=1}^k \epsilon_j 2^{j-1},\qquad
+ \epsilon_1=0,\qquad \epsilon_{k+1}=0.
+\]
+We shall accept $x\in\F^k$ precisely if all its bits are zero or its
+last nonzero bit is at a position $j$ with $\epsilon_j=1$. There are
+$1+\sum_j\epsilon_j 2^{j-1}=M$ accepted strings. The remaining $s$
+bits will be free.
+
+\subsection{A smaller dimension}
+
+First suppose $M>1$. Set $F=\{i:1\le i\le k,\ \epsilon_i=0\}$ and
+let $V$ have basis $e_i$ for $i\in F$ and $f_1,\ldots,f_s$. In
+particular $1\in F$. For $1\le j\le k$ the $j$-th affine line has the
+two choices
+\begin{equation}\label{eq:small}
+  {\bf1}_{j\in F}e_j+x_j\sum_{i\in F,\ i\le j} e_i,
+             \qquad x_j\in\F,
+\end{equation}
+where the first term means zero if $j\notin F$.
+Take $s$ more lines with choices $f_i+u_i e_1$, $u_i\in\F$,
+and append the space $V$. The $s$ extra vectors project to a basis
+modulo the $e_i$. Consequently we need only test whether the first
+$k$ columns span the $e_i$-space.
+
+Row $i\in F$ of these columns is
+\[
+       (0,\ldots,0,\ 1+x_i,\ x_{i+1},\ldots,x_k).
+\]
+A sum of at least two rows is nonzero. At the index $j$ of the second
+selected row in increasing order its value is $x_j+(1+x_j)=1$.
+Thus failure of full row rank is equivalent to a zero row. Row $i$ is
+zero exactly when $i$ is the last nonzero bit of $x$. This gives
+the promised test and exactly $2^s M$ spanning tuples.
+
+Here $g=\ell+1$ and $r=|F|+s$. Write $\wt(N)$ for the number of ones
+in the binary expansion of $N$. Since subtracting one from $M$ removes
+its low bit, $r=\ell+1-\wt(N)$. The resulting dimension and
+automorphism order are
+\begin{equation}\label{eq:sizes}
+ n=2\ell+r+1=3\ell+2-\wt(N),\qquad
+ |\Aut(L)|=2^{\wt(N)} .
+\end{equation}
+Since $M>1$ gives $\wt(N)\ge2$, this dimension is at most $3\ell$.
+
+If $M=1$, use $V=\F$, $s$ copies of $V$, the singleton $\{1\}$ and
+a final $V$. Spanning is automatic, and the last entry is determined.
+This gives $2^s$ choices in dimension $2s+3=2\ell+1$, also at most
+$3\ell$. The singleton extension proves the first assertion of
+Theorem~\ref{th:main}.
+
+Here are the dimensions before adding singletons. The second row
+anticipates the construction of Section~4.2.
+\[
+\begin{array}{lrrrrrrrr}
+\toprule
+ N&1&2&3&4&5&6&7&15\\
+\midrule
+ \text{Smaller dimension}&3&5&6&7&9&9&8&10\\
+ \text{Only scalar automorphisms}&4&7&7&10&10&10&10&13\\
+\bottomrule
+\end{array}
+\]
+
+\newpage
+\begin{ex}[Exactly five]\label{ex:five}
+Take $M=N=5$. The columns of \eqref{eq:small} are
+\[
+ \begin{pmatrix}
+  1+x_1 & x_2 & x_3\\
+  0     & 1+x_2 & x_3
+ \end{pmatrix}.
+\]
+The all-zero string works. When $x_3=1$ both rows are nonzero and
+different, giving four more choices. For $x_3=0$ every other string gives
+a zero row. The last space is the whole binary plane, so the block sizes
+are $2,2,2,3$. In the all-zero example take the odd vector with three
+pairs $(1,1)$ and final block $(1,3,3)$. Its tuple is
+$(e_1,e_2,0,e_1+e_2)$. Each of the five rank-nine lattices has exactly
+four automorphisms. By Lemma~\ref{lem:finite} and the recovery of $K$,
+every competitor must give one of these five strings.
+\end{ex}
+
+\subsection{Only the scalar automorphisms}
+
+Now use $V=\F^\ell$. Let $e_1,\ldots,e_k,f_1,\ldots,f_s$ be its basis,
+and use the convention $e_{k+1}=0$ in the following display only.
+For $j=1,\ldots,k$ take the line with the two choices
+\begin{equation}\label{eq:square}
+ Y_j=e_{j+1}+(\epsilon_j+\epsilon_{j+1})e_1+(1+x_j)e_j .
+\end{equation}
+Again use $f_i+u_i e_1$ for each of the $s$ free choices and append $V$.
+This time $g=\ell+1$, $r=\ell$, and all the first $\ell$ directions are
+nonzero.
+
+To test the first $k$ columns, let a row $\lambda=(\lambda_1,\ldots,
+\lambda_k)$ annihilate them. Its equations, with $\lambda_{k+1}=0$, are
+\[
+ \lambda_{j+1}=(1+x_j)\lambda_j+
+       (\epsilon_j+\epsilon_{j+1})\lambda_1,\qquad 1\le j\le k.
+\]
+A nonzero solution must start with $\lambda_1=1$. Starting there,
+run the recurrence and test its final value. If $x=0$, the terms
+$\epsilon_j+\epsilon_{j+1}$ telescope and give final value $1$.
+If $j$ is the last nonzero bit, the old value is discarded at that
+step and the final value is $\epsilon_j$. Thus a nonzero annihilator
+exists exactly for the rejected strings. This holds also for $k=1$.
+We get the same count in dimension $3\ell+1$, now with automorphism
+order two. This proves the second assertion of Theorem~\ref{th:main}.
+
+\subsection{A parity bound within the affine construction}
+
+For odd $N>1$ the two dimensions above are sharp if we fix the
+respective automorphism orders and use Theorem~\ref{th:count}.
+
+\begin{prop}\label{prop:parity}
+Suppose \eqref{eq:tuple} has odd size $N>1$, and put $t=g-r$.
+Then $n\ge 3\ell+2-t$. In particular $n\ge3\ell+1$ when $t=1$.
+\end{prop}
+\begin{proof}
+The zero-sum tuples form a nonempty affine space of
+dimension $b=\sum d_i-r=n-g-r$, by surjectivity of the sum of directions.
+Since $N$ is odd and greater than one, $2^b\ge N$ implies $b\ge\ell$.
+Parametrize the tuples by $b$ binary variables. Their spanning indicator,
+as a function with values in $\F$, is
+\[
+ \sum_{\lambda\in V^*}\ \prod_{i=1}^{g-1}(1+\lambda(y_i)).
+\]
+Indeed this counts annihilators modulo two, and the last column is
+redundant. A nonzero annihilator space has even cardinality. The displayed
+polynomial has degree at most $g-1$. If $b>g-1$ its sum over the binary
+cube is zero, since every monomial misses a variable. Oddness therefore
+forces $g\ge b+1$. Hence $n=b+2g-t\ge3\ell+2-t$.
+\end{proof}
+This restricts the construction alone. Section~6 gives a related
+divisibility test when $N$ is even.
+
+\newpage
+\section{Many classes with the same index-two sublattice}\label{sec:large}
+
+Let $T(n)$ be the largest size of a full rank-$n$ fibre whose members
+are even integral and indecomposable, have automorphism group
+$\{\pm I\}$, and can be placed over a common sublattice of index two.
+All these conditions apply simultaneously.
+
+\begin{thm}\label{th:growth}
+For $n\ge3$ one has
+\[
+  2^{\,n-1-2\lceil\sqrt n\rceil}< T(n)\le 2^n-1.
+\]
+Consequently $\lim_{n\to\infty} T(n)^{1/n}=2$.
+In rank $(r+1)^2$ there is such a fibre of size
+$|\GL_r(\F)|=\prod_{i=0}^{r-1}(2^r-2^i)$.
+\end{thm}
+
+\begin{proof}
+For a fixed $E$, every index-two extension of the same rank lies in
+$\tfrac12 E$. Its nonzero coset determines a nonzero vector of
+$(\tfrac12 E)/E$, giving the upper bound.
+
+For the square case take $g=r+1$ copies of $V=\F^r$. The first $r$
+vectors must form an ordered basis. The last is their sum.
+For general $n$ set
+\[
+ r=\lceil\sqrt n\rceil-1,\qquad h=(r+1)^2-n,\qquad 0\le h\le2r.
+\]
+Keep the last space equal to $V$. We remove $h$ dimensions from the
+first $r$ spaces while guaranteeing that any choices in the altered
+spaces are already independent.
+\begin{itemize}
+\item For $h=0$ make no changes.
+\item For $1\le h\le r$ replace the first space by any affine space
+of dimension $r-h$ avoiding zero.
+\item For $r<h\le2r$ fix the first vector to be $e_1$. Replace the
+second space by an affine space of dimension $2r-h$ inside
+$\{v:v_2=1\}$. Here $r\ge2$ since $n\ge3$.
+\end{itemize}
+Write $a=0,1,2$ for the number of altered spaces in the three cases.
+There are $2^{r^2-h}$ ways to choose the first $r$ vectors before
+testing independence. After the first $a$ choices, the other vectors
+are unrestricted. Successive avoidance of the span already obtained
+gives the exact fibre size
+\begin{equation}\label{eq:large}
+  2^{r^2-h}\prod_{j=1}^{r-a}(1-2^{-j}) .
+\end{equation}
+The product is greater than $1/4$. After the factor $1/2$, the product
+of the remaining factors is at least one minus the sum of their
+deficits, which is greater than $1/2$ for a finite product. Since
+$r^2-h=n-2r-1$, Theorem~\ref{th:count} gives the stated lower bound.
+\end{proof}
+
+In particular the square examples give $6,168,20160$ classes in
+dimensions $9,16,25$. The square count is maximal \emph{within
+Theorem~\ref{th:count} with just the scalar automorphisms}.
+Indeed then $g=r+1$ and $n\le g^2$. If $n=d^2$ and $g=d$, every space
+must be full. If $g>d$, the number before testing spanning is
+$2^{n-2g+1}\le 2^{(d-1)^2}/4$, strictly smaller than the square count.
+The unrestricted maximum for flat tori is a different question.
+
+\newpage
+\section{How much divisibility is forced?}\label{sec:two}
+
+The argument behind Proposition~\ref{prop:parity} has a quantitative
+version for even sizes. It concerns only the affine construction.
+Set $k=g-1$, independently of the binary digit notation of Section~4.
+For a nonempty set \eqref{eq:tuple} write
+\[
+ N=|\cc|,\qquad b=\sum_i d_i-r,\qquad
+ h=kr-b=\sum_{i=1}^g(r-d_i),\qquad B=\binom r2 .
+\]
+We have $k\ge r$. Write $\nu_2(N)$ for the exponent of two in $N$.
+
+\begin{thm}\label{th:two}
+Fix $k\ge r\ge1$ and $0\le h\le kr$. Write $b=kr-h=mk+s$
+with $0\le s<k$. Among nonempty examples in
+Theorem~\ref{th:count} with these parameters,
+\begin{equation}\label{eq:div}
+ \min_{A_1,\ldots,A_g}\nu_2(N)=
+ \begin{cases}
+ B-\max(0,2h-k-1) & (0\le h\le r),\\[2pt]
+ \binom m2+\min(s,m)& (r\le h\le kr).
+ \end{cases}
+\end{equation}
+At $h=r$ we have $m=r-1$ and $s=k-r$, so the formulas agree.
+One can always attain the minimum with $A_g=V$.
+\end{thm}
+
+For instance, with $k=r=3$ and $h=0,1,2,3$ we get
+\[
+\begin{array}{lrrrr}
+\toprule
+ n&16&15&14&13\\
+\midrule
+ \text{Forced divisor}&8&8&8&2\\
+ \text{An attaining size}&168&72&24&14\\
+\bottomrule
+\end{array}
+\]
+At dimension $14$ with these parameters the subspace bound below gives only $4$. The sharper
+one uses the way the restrictions act separately on the entries of a
+tuple. All four examples have just the scalar symmetries.
+
+\begin{proof}[Proof of the general bound]
+For a tuple of sum zero let $D\subseteq V^*$ annihilate its entries.
+Give each subspace of $D$ of dimension $j$ weight
+$(-1)^j2^{\binom j2}$. The sum of the weights is one if $D=0$
+and zero otherwise. Indeed in the latter case fix a line $\ell\le D$.
+Group each $J\supseteq\ell$ with all its complements to $\ell$ in $J$.
+Every space missing $\ell$ is grouped with its sum with $\ell$.
+For $\dim J=j$ there are $2^{j-1}$ complements, whose weights cancel
+that of $J$.
+
+Sum first over subspaces of $V^*$. A given $j$-space imposes at
+most $jk$ scalar equations on the $b$ free bits of the zero-sum tuples.
+It contributes zero or a multiple of
+$2^{\binom j2+\max(0,b-jk)}$. Only spanning tuples contribute to
+the original sum. Hence
+\[
+ \nu_2(N)\ \ge\
+ \min_{0\le j\le r}\left\{\binom j2+\max(0,b-jk)\right\}
+ =\binom m2+\min(s,m).
+\]
+Indeed the minimum occurs at $m$ or $m+1$, omitting $m+1$
+when $m=r$, by taking consecutive differences.
+\end{proof}
+
+\newpage
+\noindent\textbf{An exact count by characters.}
+Write the first $k$ points as the rows of a $k$ by $r$ matrix $X$.
+The last point is their sum. Conversely every $X$ specifies a tuple with sum zero. The affine
+conditions on $X$ have
+codimension $h$, since the solution space has dimension $b$. Take
+equations $\langle D_i,X\rangle=c_i$ for $1\le i\le h$, with the
+entrywise binary pairing. Each $D_i$ has rank one. Indeed a linear
+functional is applied either to a single row or to the sum of all
+rows. The $h$ equations obtained from bases of the annihilators
+of the directions are independent by the codimension count.
+
+For a coefficient matrix $D$ of rank $t$, the signed sum over
+matrices of full column rank has a simple form. With empty products
+equal to one, write
+\[
+  P_t=\prod_{j=t}^{r-1}(2^{k-j}-1),\qquad
+  \sum_{\rk X=r}(-1)^{\langle D,X\rangle}=(-1)^t2^B P_t .
+\]
+To prove the identity, use invertible changes of bases to make
+the pairing the sum of the first $t$ diagonal entries of $X$.
+Write $X$ by columns. After the first $t$ independent columns,
+there are $\prod_{j=t}^{r-1}(2^k-2^j)$ completions.
+The signed sum over the first $t$ columns is $(-1)^t2^{\binom t2}$.
+In fact summing the last of these columns outside the span of its
+predecessors gives $-2^{t-1}$ if they lie in the kernel of the
+$t$-th coordinate, and zero otherwise. Inside that kernel the other
+coordinate functionals remain independent, giving the formula by
+induction from $t=0$.
+
+\begin{proof}[Proof of \eqref{eq:div} for $h\le r$]
+For each $i$, the indicator of the $i$-th equation is
+\[
+   \frac{1+(-1)^{\langle D_i,X\rangle+c_i}}2 .
+\]
+Multiply these $h$ expressions, expand and sum over the full-rank
+matrices. Each choice of terms gives one matrix coefficient as above.
+Consequently
+\[
+  2^h N=2^B\sum_{u\in\F^h}(-1)^{u\cdot c+t(u)} P_{t(u)},
+ \qquad t(u)=\rk\left(\sum_i u_iD_i\right)\le h .
+\]
+For $t\le h$ we have $(-1)^tP_t\equiv P_0\pmod{2^{k-h+1}}$,
+by the first $t$ factors in $P_0$. The sum of $(-1)^{u\cdot c}$
+is zero or $2^h$. Thus the valuation of the sum on the right is at
+least $\min(h,k-h+1)$. Subtracting $h$ and adding $B$ gives the
+lower bound in \eqref{eq:div}.
+
+For attainment leave the last space full. When $2h\le k+1$,
+impose the same nonzero functional with value zero on each of
+the first $h$ rows. Every nonzero combination has rank one, so
+$N=2^B(2^{k-h}-1)P_1$. This works for $k>h$. If $k=h=1$,
+take value one instead, giving $N=1$.
+
+When $2h>k+1$, impose $X_{ii}=0$ for $1\le i\le h$.
+Only the all-ones choice of $u$ gives rank $h$. Its signed product
+differs from $P_0$ by an odd multiple of $2^{k-h+1}$, from the
+single factor $2^{k-h+1}-1$. All lower ranks agree with $P_0$
+modulo $2^{k-h+2}$. Since $h>k-h+1$, the sum has valuation
+exactly $k-h+1$, proving attainment and nonemptiness.
+\end{proof}
+
+\newpage
+\noindent\textbf{The construction for $h\ge r$.}
+Let $A_g=V$. The first $k$ rows then specify a unique tuple
+of sum zero. Choose them in affine spaces of total dimension $b$.
+When these spaces are linear the subspace count on page~9 reads
+\begin{equation}\label{eq:subspaces}
+ N=\sum_{D\le V^*}(-1)^j2^{\binom j2}
+         2^{\sum_{i=1}^k\dim(A_i\cap D^\perp)},\qquad j=\dim D.
+\end{equation}
+Here $D^\perp$ is the annihilator in $V$. For $h\ge r$ we have $m<r$. When $s<m$, the
+minimum of $\binom j2+\max(0,b-jk)$ is unique at $j=m$.
+Give $s$ of the first $k$ spaces dimension $m+1$ and the rest
+dimension $m$. A term at $j=m$ contributes an odd number after division
+by $2^{\binom m2+s}$ exactly when every evaluation
+$A_i\to D^*$ is onto, for $1\le i\le k$. Call such a $D$ good.
+All other terms are divisible by $2^{\binom m2+s+1}$, so
+$\nu_2(N)=\binom m2+s$ exactly when the number of good $D$ is odd.
+
+\begin{lemma}\label{lem:cyclic}
+For $1\le a\le r$, take the $r$ coordinate spaces on the cyclic
+intervals of $a$ consecutive positions, repeating any to make $k$
+spaces. The number of $a$-planes $D\le V^*$ on which all the
+evaluations are onto is odd.
+\end{lemma}
+
+\begin{proof}
+For $a=r$ there is one choice. Otherwise put $d=r-a$.
+Use the first $a$ coordinates to write $D$ uniquely as the row
+space of $[I_a\mid Z]$, with $Z$ binary of size $a\times d$.
+The condition is that all cyclic minors on $a$ columns equal one.
+Their product is therefore the indicator over $\F$.
+
+For the interval starting at $i+1$, with $1\le i<r$, expand along
+the included identity columns. With indices starting at one the
+remaining minor of $Z$ uses
+\[
+\begin{array}{rl}
+\text{rows}&\max(1,i+1-d),\ldots,\min(a,i),\\
+\text{columns}&\max(1,i+1-a),\ldots,\min(d,i).
+\end{array}
+\]
+Its antidiagonal consists of exactly the entries of $Z$ whose
+indices sum to $i+1$. Thus the antidiagonals partition $Z$.
+Order variables by rows from top to bottom and, within a row,
+from right to left. In lexicographic order the leading monomial
+of each determinant is its antidiagonal product. Their product
+contains each of the $ad$ variables once, with coefficient one.
+Since the total degree is $ad$, every other monomial misses a
+variable. Summing over all $Z$ kills each such monomial in
+$\F$ and leaves one.
+\end{proof}
+
+For $a<k$ take all $k$ spaces of dimension $a$, so that $b=ak$, $m=a$
+and $s=0$; the lemma gives valuation $\binom a2$
+by \eqref{eq:subspaces}. For $a=k=r$ the count is
+$|\GL(r,2)|$ and gives the same valuation.
+
+\newpage
+\begin{proof}[Proof of attainment in \eqref{eq:div} for $h\ge r$]
+First let $s\ge m$. Start with the cyclic spaces of dimension
+$m+1$, attaining valuation $\binom{m+1}2$. Cut each of $k-s$
+different rows once by an affine hyperplane in its space.
+At each step the two counts sum to the preceding count. At least
+one is nonzero with valuation at most the preceding valuation.
+The lower bound stays $\binom{m+1}2$ all the way down to
+$b=mk+s$, so at every step choose such a part. This also works
+when $m=0$.
+
+Now let $s<m$. We need an odd number of good $m$-planes.
+If $r-m\ge2$, start with the cyclic spaces of dimension $m$.
+Enlarge $s$ different spaces by one dimension each. At a step
+replace $A_i$ by $A_i+\langle v\rangle$ for a nonzero class
+of $v$ in $V/A_i$. No good $D$ is lost. Consider the $D$ for
+which all other evaluations are onto. A new success is possible
+only if the image of $A_i$ in $D^*$ has codimension one. Then
+success means that $v$ maps to one in the one-dimensional
+quotient. This is a linear functional of the class of $v$.
+
+Consequently the change in parity is itself a linear functional.
+Its kernel contains a nonzero class because $\dim V/A_i\ge2$.
+Choose such a class and repeat. The final parity is odd.
+
+In the remaining case $r-m=1$, take $s$ full spaces and
+$k-s=h$ hyperplanes. Use a basis of $V^*$ with repetitions as
+their normals, possible since $h\ge r$. A line $D^\perp$ must
+lie in none of these hyperplanes. Exactly one nonzero vector
+takes value one under every basis functional. This gives exactly
+one good $D$, as required.
+\end{proof}
+
+\noindent\textbf{An enlargement that works.}
+For $r=k=4$ consider the four rows
+\[
+ X=\begin{pmatrix}
+ a&b&x&x\\
+ 0&c&d&0\\
+ 0&0&e&f\\
+ u&0&0&v
+ \end{pmatrix},\qquad
+ \det X=acev+bdfu+xcu(e+f)
+ \quad\text{in }\F.
+\]
+At $x=0$ there are $30$ invertible choices, since exactly one
+of two disjoint products must be one. At $x=1$ the answer
+changes only when $c=u=1$ and $e\ne f$. In each of the two
+cases for $(e,f)$, four successes among sixteen choices become
+twelve. Thus there are $46$ at $x=1$ and $76$ when $x$ is free.
+The valuations go from one to two as $h$ goes from eight to
+seven. This gives exact fibres of sizes $30$ and $76$ in
+dimensions $17$ and $18$ respectively, with $|\Aut|=2$ throughout.
+Here the new direction $e_3+e_4$ spans the kernel of the parity functional
+on $V/A_1$; enlarging $A_1$ by $e_3$ or by $e_4$ instead gives $72=2^3\cdot9$.
+
+\newpage
+\section{Constructing and checking a representative}\label{sec:read}
+
+For the recipes in Sections 4 and 5 the final block is $V$, with offset zero and
+the standard basis. Here is an integral basis recipe. Use independent
+integer parameters for the first coordinate $c_i$ of each block and
+for the half differences in all blocks except the last. Write a
+noninitial coordinate as $c_i+2u_{ij}$. In the last block the half
+differences are prescribed modulo two by \eqref{eq:K}. Lift the binary
+coefficient matrix to zeros and ones, use the resulting integer linear
+forms and add twice an independent integer parameter in each position.
+This parametrizes $K$ bijectively. Double its basis, then replace the
+column for the first block's $c_1$ by $a(y)$. This generates $L_y$
+because $a(y)$ has coefficient one on that original basis column.
+For a check on the determinant, $[\Z^n:P]=2^{n-g}$ and $[P:K]=2^r$,
+so
+\[
+ [\Z^n:L_y]=2^{2n-g+r-1},\qquad
+ \det(L_y)=2^{2(2n-g+r-1)}\prod_i w_i ,
+\]
+where the determinant is that of a Gram matrix.
+
+For instance, in Example~\ref{ex:five} the index is $2^{15}$.
+The even sublattice $E$ occupies $8^9/2^{16}=2048$ residues modulo
+eight. There are $32$ odd cosets of $E$ with doubled representative
+in $E$. Indeed, $K/2K$ has size $2^9$ and its block parity map is onto
+$\F^4$. Of the eight choices of the three bits, five span. For each
+of those five, the $2^4$ block signs have stabilizer of size four,
+so give four cosets. This predicts $20$ cosets with the required
+orbit counts, grouped into five classes.
+
+For a quick check run \texttt{python -I -B example.py 5 0} for the
+member with index zero. Add \texttt{--json} for its Gram matrix and
+basis. To select an index in the general construction, give the all-zero
+string the first position, then order the accepted strings by the
+position of the last one and the number on the lower bits (bit one is least significant). Within each
+string let the free bits run from zero to $2^s-1$. This lets one build
+a chosen member without listing its predecessors. The first check in \texttt{check.py} reads
+the five-class example using actual residues modulo eight. The guide
+\texttt{VERIFY.md} gives the commands and the limits of the checks.
+None of the proofs depends on this software.
+
+\paragraph{Disclosure.}
+AI systems assisted with the research, proofs, software and writing.
+There has been no independent human referee report. No priority claim
+is made.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{CS} J.~H. Conway and N.~J.~A. Sloane.
+\emph{Four-dimensional lattices with the same theta series}.
+Int. Math. Res. Not. 1992, no.~4, 93--96.
+\doi{10.1155/S1073792892000102}.
+\bibitem{MRR} G. M{\aa}rdby, J. Rowlett and F. Rydell.
+\emph{Three's company in six dimensions: irreducible, isospectral,
+non-isometric flat tori}. Proc. Amer. Math. Soc. 154 (2026), 2257--2266.
+\doi{10.1090/proc/17579}.
+\bibitem{NRR} E. Nilsson, J. Rowlett and F. Rydell.
+\emph{The isospectral problem for flat tori from three perspectives}.
+Bull. Amer. Math. Soc. 60 (2023), 39--83.
+\doi{10.1090/bull/1770}.
+\bibitem{small} bigjokker.
+\emph{Four isospectral flat tori in dimension five and eight in
+dimension six}. Research preprint, version 1.0.0 (2026).
+\doi{10.5281/zenodo.25618718}.
+\bibitem{many} bigjokker.
+\emph{Exactly 208 lattices share one rank-nine theta series}.
+Research preprint, version 1.0.0 (2026).
+\doi{10.5281/zenodo.25640744}.
+\end{thebibliography}
+\end{document}

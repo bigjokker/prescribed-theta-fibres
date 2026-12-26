@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite this version when using this material."
+title: "Prescribing the number of lattices with a common theta series"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2026-12-26
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "For a positive integer N of binary length l, a construction in each dimension at least 3l gives exactly N isometry classes of even integral indecomposable lattices with a common theta series. The completeness argument allows arbitrary real competitors. In dimension 3l+1 the automorphism groups can all have order two. A further construction determines the exponential growth rate under the common index-two sublattice condition. There is also a sharp divisibility constraint at every feasible total codimension in the affine construction. The proofs are on paper and the example checks are optional. The author used AI assistance. There has been no independent human referee report."
+keywords:
+  - "positive definite lattices"
+  - "isospectral flat tori"
+  - "theta series"
+  - "affine subspaces"
+  - "inverse spectral problems"
+preferred-citation:
+  type: unpublished
+  title: "Prescribing the number of lattices with a common theta series"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"
