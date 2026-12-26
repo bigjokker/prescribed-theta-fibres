@@ -1,5 +1,7 @@
 # Prescribing the number of lattices with a common theta series
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25651574.svg)](https://doi.org/10.5281/zenodo.25651574)
+
 **bigjokker · Version 1.0.0 · 26 December 2026**
 
 [Read the paper](paper.pdf) · [TeX source](paper.tex) · [Verify the examples](VERIFY.md) · [Citation](CITATION.cff) · [Licenses](LICENSE.md)
